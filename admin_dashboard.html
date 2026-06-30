@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 TutorConnect Admin | Neural Background</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            padding: 28px 24px;
+            color: #1e293b;
+            background: #f0f2f8;
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            transition: background-image 0.2s ease;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .dashboard-container { max-width: 1440px; margin: 0 auto; position: relative; z-index: 1; }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .title-section h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .title-section p { color: #f1f5f9; font-size: 0.85rem; margin-top: 6px; font-weight: 500; }
+        
+        .action-buttons-header { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .refresh-btn, .trash-btn, .back-btn, .bg-btn, .bg-reset {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .refresh-btn:hover, .back-btn:hover, .bg-btn:hover, .bg-reset:hover { background: #f8fafc; border-color: #94a3b8; }
+        .trash-btn {
+            background: #fff1f0;
+            border-color: #fecaca;
+            color: #b91c1c;
+        }
+        .trash-btn:hover { background: #fee2e2; border-color: #fca5a5; }
+        .bg-reset { background: #f1f5f9; color: #475569; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .stat-info h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #334155; }
+        .stat-number { font-size: 2.2rem; font-weight: 800; margin-top: 8px; color: #0f172a; }
+        .stat-icon { font-size: 2.4rem; opacity: 0.6; color: #4f46e5; }
+        .charts-row { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 36px; }
+        .chart-box {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            flex: 1 1 320px;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(2px);
+        }
+        .chart-box h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        canvas { max-height: 240px; width: 100%; }
+        .filter-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 18px;
+            gap: 12px;
+        }
+        .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-chip {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .filter-chip.active { background: #4f46e5; border-color: #4f46e5; color: white; }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 40px;
+            padding: 4px 16px;
+            border: 1px solid #cbd5e1;
+        }
+        .search-box input { border: none; padding: 8px 8px; width: 200px; outline: none; background: transparent; }
+        .bookings-table-wrapper {
+            background: white;
+            border-radius: 28px;
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(2px);
+        }
+        .bookings-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .bookings-table th { text-align: left; padding: 18px 16px; background: #f9fafc; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+        .bookings-table td { padding: 16px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .status-pending { background: #fef9c3; color: #854d0e; }
+        .status-approved { background: #d1fae5; color: #065f46; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+        .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-sm {
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .btn-approve { background: #10b981; color: white; }
+        .btn-approve:hover { background: #059669; transform: translateY(-1px); }
+        .btn-reject { background: #ef4444; color: white; }
+        .btn-reject:hover { background: #dc2626; transform: translateY(-1px); }
+        .btn-delete { background: #6b7280; color: white; }
+        .btn-delete:hover { background: #4b5563; transform: translateY(-1px); }
+        .btn-restore { background: #3b82f6; color: white; }
+        .btn-restore:hover { background: #2563eb; transform: translateY(-1px); }
+        .btn-permanent { background: #dc2626; color: white; }
+        .btn-permanent:hover { background: #b91c1c; transform: translateY(-1px); }
+        .btn-empty-trash { background: #991b1b; color: white; padding: 8px 20px; border-radius: 40px; font-weight: 600; border: none; cursor: pointer; margin-left: 12px; }
+        .btn-empty-trash:hover { background: #7f1d1d; transform: translateY(-1px); }
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 48px;
+            font-weight: 500;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        .empty-row td { text-align: center; padding: 40px; color: #6c757d; }
+        .trash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+        .back-btn { background: #e2e8f0; border: none; }
+        @media (max-width: 700px) { body { padding: 16px; } .stat-number { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+    <div class="admin-header">
+        <div class="title-section">
+            <h1><i class="fas fa-chalkboard-user"></i> TutorConnect Admin</h1>
+            <p>Manage bookings • Trash & Restore • Unified Email Templates</p>
+        </div>
+        <div class="action-buttons-header">
+            <button id="setBackgroundBtn" class="bg-btn"><i class="fas fa-image"></i> Set Background</button>
+            <button id="resetBackgroundBtn" class="bg-reset"><i class="fas fa-undo-alt"></i> Reset</button>
+            <button id="refreshDashboardBtn" class="refresh-btn"><i class="fas fa-sync-alt"></i> Refresh</button>
+            <button id="showTrashBtn" class="trash-btn"><i class="fas fa-trash-alt"></i> Trash Bin</button>
+        </div>
+    </div>
+
+    <!-- MAIN VIEW (active bookings) -->
+    <div id="mainView">
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card"><div class="stat-info"><h4>Total Bookings</h4><div class="stat-number" id="totalBookings">0</div></div><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div></div>
+            <div class="stat-card"><div class="stat-info"><h4>Pending</h4><div class="stat-number" id="pendingCount">0</div></div><div class="stat-icon"><i class="fas fa-hourglass-half"></i></div></div>
+            <div class="stat-card"><div class="stat-info"><h4>Approved</h4><div class="stat-number" id="approvedCount">0</div></div><div class="stat-icon"><i class="fas fa-check-circle"></i></div></div>
+            <div class="stat-card"><div class="stat-info"><h4>Total Revenue (R)</h4><div class="stat-number" id="totalRevenue">0</div></div><div class="stat-icon"><i class="fas fa-rand"></i></div></div>
+        </div>
+        <div class="charts-row">
+            <div class="chart-box"><h3><i class="fas fa-chart-pie"></i> Bookings by Status</h3><canvas id="statusPieChart"></canvas></div>
+            <div class="chart-box"><h3><i class="fas fa-chart-line"></i> Weekly Bookings</h3><canvas id="weeklyBarChart"></canvas></div>
+        </div>
+        <div class="filter-toolbar">
+            <div class="filter-group" id="filterGroup">
+                <button class="filter-chip active" data-filter="all">📋 All</button>
+                <button class="filter-chip" data-filter="pending_approval">⏳ Pending</button>
+                <button class="filter-chip" data-filter="approved">✅ Approved</button>
+                <button class="filter-chip" data-filter="rejected">❌ Rejected</button>
+            </div>
+            <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search name, email, ID..."></div>
+        </div>
+        <div class="bookings-table-wrapper">
+            <table class="bookings-table">
+                <thead><tr><th>Booking ID</th><th>Student</th><th>Email</th><th>Level</th><th>Date</th><th>Amount (R)</th><th>Status</th><th>Actions</th></thead>
+                <tbody id="tableBody"><tr><td colspan="8" style="text-align:center">Loading...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TRASH VIEW -->
+    <div id="trashView" style="display: none;">
+        <div class="trash-header">
+            <button id="backToBookingsBtn" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Bookings</button>
+            <button id="emptyTrashBtn" class="btn-empty-trash"><i class="fas fa-trash-can"></i> Empty Trash Permanently</button>
+        </div>
+        <div class="bookings-table-wrapper">
+            <table class="bookings-table">
+                <thead><tr><th>Booking ID</th><th>Student</th><th>Email</th><th>Deleted At</th><th>Original Amount</th><th>Original Status</th><th>Actions</th></thead>
+                <tbody id="trashBody"><tr><td colspan="7" style="text-align:center">Loading trash...</td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div id="toastMsg" class="toast"></div>
+
+<script type="module">
+    import { db, collection, getDocs, updateDoc, doc, deleteDoc, addDoc } from './firebase-config.js';
+
+    // EmailJS config - USING YOUR EXISTING TEMPLATE
+    const SERVICE_ID = 'service_3dup2ow';
+    const TEMPLATE_UNIFIED = 'template_koqdj3s';  // ← Your working template!
+    const PUBLIC_KEY = 'DFnRe49nAHdnsZKQA';
+
+    let allBookings = [];
+    let trashedBookings = [];
+    let currentFilter = 'all';
+    let statusChart = null, weeklyChart = null;
+    let currentView = 'bookings';
+
+    // ---------- BACKGROUND IMAGE HANDLING ----------
+    const DEFAULT_BG_URL = "https://www.psypost.org/wp-content/uploads/2024/08/neural-homophily.jpg";
+    
+    function setBackgroundImage(url) {
+        if (!url || url.trim() === '') return;
+        document.body.style.backgroundImage = `url(${url})`;
+        document.body.style.backgroundSize = 'cover';
+        document.body.style.backgroundAttachment = 'fixed';
+        document.body.style.backgroundPosition = 'center';
+        localStorage.setItem('adminBgImage', url);
+        showToast("✅ Background image applied.");
+    }
+    
+    function resetBackgroundImage() {
+        document.body.style.backgroundImage = '';
+        document.body.style.background = '#f0f2f8';
+        document.body.style.backgroundColor = '#f0f2f8';
+        localStorage.removeItem('adminBgImage');
+        showToast("Background reset to default.");
+    }
+    
+    function loadSavedBackground() {
+        const saved = localStorage.getItem('adminBgImage');
+        if (saved) {
+            setBackgroundImage(saved);
+        } else {
+            setBackgroundImage(DEFAULT_BG_URL);
+        }
+    }
+
+    // ---------- EMAIL FUNCTION ----------
+    async function sendUnifiedEmail(templateParams) {
+        const url = 'https://api.emailjs.com/api/v1.0/email/send';
+        const payload = {
+            service_id: SERVICE_ID,
+            template_id: TEMPLATE_UNIFIED,
+            user_id: PUBLIC_KEY,
+            template_params: templateParams
+        };
+        
+        console.log('📧 Sending email with params:', templateParams);
+        
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            
+            const text = await response.text();
+            console.log('📧 EmailJS Response:', text);
+            
+            if (!response.ok) {
+                throw new Error(`EmailJS error: ${response.status} - ${text}`);
+            }
+            
+            if (text !== 'OK') {
+                throw new Error(`EmailJS response: ${text}`);
+            }
+            
+            console.log('✅ Email sent successfully!');
+            return { success: true, message: 'Email sent' };
+            
+        } catch (error) {
+            console.error('❌ Email send failed:', error);
+            console.log('📧 EMAIL CONTENT (FALLBACK):', templateParams);
+            return { 
+                success: false, 
+                error: error.message,
+                params: templateParams
+            };
+        }
+    }
+
+    // ---------- TEST EMAIL FUNCTION ----------
+    async function testEmailConnection() {
+        try {
+            const testParams = {
+                decision: '✅ TEST',
+                approved: true,
+                fullName: 'Test User',
+                bookingId: 'TEST123',
+                preferredDate: '2026-07-11',
+                preferredTime: '12:30',
+                hoursPerWeek: '2',
+                totalWeekly: '100',
+                to_email: 'nqumakhweathenkosi@gmail.com'
+            };
+            
+            const result = await sendUnifiedEmail(testParams);
+            if (result.success) {
+                showToast('✅ Email test successful!');
+            } else {
+                showToast('⚠️ Email test failed. Check console for details.', true);
+            }
+            return result;
+        } catch (error) {
+            console.error('Test email error:', error);
+            showToast('⚠️ Email test failed.', true);
+            return { success: false, error: error.message };
+        }
+    }
+
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.style.backgroundColor = isError ? '#dc2626' : '#10b981';
+        toast.style.opacity = '1';
+        setTimeout(() => toast.style.opacity = '0', 4000);
+    }
+
+    // ---------- LOAD ACTIVE BOOKINGS ----------
+    async function fetchBookings() {
+        try {
+            const snap = await getDocs(collection(db, 'registrations'));
+            const bookings = [];
+            snap.forEach(d => bookings.push({ id: d.id, ...d.data() }));
+            bookings.sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+            allBookings = bookings;
+            if (currentView === 'bookings') {
+                updateStatsAndCharts();
+                renderBookingsTable();
+            }
+        } catch (err) {
+            console.error(err);
+            document.getElementById('tableBody').innerHTML = `<tr><td colspan="8" style="color:red;">Error: ${err.message}</td></tr>`;
+        }
+    }
+
+    async function fetchTrash() {
+        try {
+            const snap = await getDocs(collection(db, 'deletedBookings'));
+            const deleted = [];
+            snap.forEach(d => deleted.push({ id: d.id, ...d.data() }));
+            deleted.sort((a,b) => (b.deletedAt || '').localeCompare(a.deletedAt || ''));
+            trashedBookings = deleted;
+            if (currentView === 'trash') renderTrashTable();
+        } catch (err) {
+            console.error(err);
+            document.getElementById('trashBody').innerHTML = `<tr><td colspan="7" style="color:red;">Failed to load trash</td></tr>`;
+        }
+    }
+
+    async function moveToTrash(booking, button) {
+        if (!confirm(`Move booking #${booking.bookingId || booking.id} to trash? You can restore later.`)) return;
+        const originalText = button?.textContent;
+        if (button) { button.disabled = true; button.textContent = "..."; }
+        try {
+            const trashData = { ...booking };
+            delete trashData.id;
+            trashData.deletedAt = new Date().toISOString();
+            trashData.originalId = booking.id;
+            await addDoc(collection(db, 'deletedBookings'), trashData);
+            await deleteDoc(doc(db, 'registrations', booking.id));
+            showToast(`🗑️ "${booking.title} ${booking.surname}" moved to trash.`);
+            await fetchBookings();
+            if (currentView === 'trash') await fetchTrash();
+        } catch (err) {
+            showToast(`Move failed: ${err.message}`, true);
+        } finally {
+            if (button) { button.disabled = false; button.textContent = originalText; }
+        }
+    }
+
+    async function restoreFromTrash(trashDoc) {
+        if (!confirm(`Restore booking ${trashDoc.bookingId || trashDoc.id}?`)) return;
+        try {
+            const restoreData = { ...trashDoc };
+            delete restoreData.id;
+            delete restoreData.deletedAt;
+            delete restoreData.originalId;
+            await addDoc(collection(db, 'registrations'), restoreData);
+            await deleteDoc(doc(db, 'deletedBookings', trashDoc.id));
+            showToast(`♻️ Restored ${trashDoc.title || ''} ${trashDoc.surname || ''} to active bookings.`);
+            await fetchTrash();
+            await fetchBookings();
+            if (currentView === 'bookings') renderBookingsTable();
+        } catch (err) {
+            showToast(`Restore error: ${err.message}`, true);
+        }
+    }
+
+    async function permanentDelete(trashDoc, button) {
+        if (!confirm(`⚠️ PERMANENTLY delete booking #${trashDoc.bookingId || trashDoc.id}? Cannot be undone.`)) return;
+        const original = button?.textContent;
+        if (button) button.disabled = true;
+        try {
+            await deleteDoc(doc(db, 'deletedBookings', trashDoc.id));
+            showToast(`🗑️ Permanently deleted ${trashDoc.title || ''} ${trashDoc.surname || ''}.`);
+            await fetchTrash();
+        } catch (err) {
+            showToast(`Error: ${err.message}`, true);
+        } finally {
+            if (button) button.disabled = false;
+        }
+    }
+
+    async function emptyTrash() {
+        if (!confirm("⚠️ EMPTY TRASH: This will PERMANENTLY delete ALL trashed bookings. Are you sure?")) return;
+        if (!confirm("⚠️ FINAL WARNING: This action cannot be undone. Delete everything in trash?")) return;
+        try {
+            const snap = await getDocs(collection(db, 'deletedBookings'));
+            const batchDeletes = snap.docs.map(d => deleteDoc(doc(db, 'deletedBookings', d.id)));
+            await Promise.all(batchDeletes);
+            showToast("🗑️ Trash has been emptied permanently.");
+            await fetchTrash();
+        } catch (err) {
+            showToast(`Empty trash failed: ${err.message}`, true);
+        }
+    }
+
+    function updateStatsAndCharts() {
+        const total = allBookings.length;
+        const pending = allBookings.filter(b => b.status === 'pending_approval').length;
+        const approved = allBookings.filter(b => b.status === 'approved').length;
+        const rejected = allBookings.filter(b => b.status === 'rejected').length;
+        const revenue = allBookings.filter(b => b.status === 'approved').reduce((s,b) => s + (b.totalWeekly || 0), 0);
+        document.getElementById('totalBookings').innerText = total;
+        document.getElementById('pendingCount').innerText = pending;
+        document.getElementById('approvedCount').innerText = approved;
+        document.getElementById('totalRevenue').innerText = revenue.toFixed(2);
+
+        if (statusChart) statusChart.destroy();
+        const pieCtx = document.getElementById('statusPieChart').getContext('2d');
+        statusChart = new Chart(pieCtx, {
+            type: 'doughnut',
+            data: { labels: ['Pending', 'Approved', 'Rejected'], datasets: [{ data: [pending, approved, rejected], backgroundColor: ['#f59e0b', '#10b981', '#ef4444'] }] }
+        });
+
+        const dateMap = new Map();
+        const today = new Date();
+        for (let i = 0; i < 30; i++) { const d = new Date(); d.setDate(today.getDate() - i); dateMap.set(d.toISOString().slice(0,10), 0); }
+        allBookings.forEach(b => { const d = b.createdAt ? b.createdAt.slice(0,10) : (b.preferredDate || '').slice(0,10); if (dateMap.has(d)) dateMap.set(d, dateMap.get(d) + 1); });
+        const sorted = Array.from(dateMap.keys()).sort();
+        const counts = sorted.map(k => dateMap.get(k));
+        if (weeklyChart) weeklyChart.destroy();
+        const barCtx = document.getElementById('weeklyBarChart').getContext('2d');
+        weeklyChart = new Chart(barCtx, { type: 'bar', data: { labels: sorted.slice(-14), datasets: [{ label: 'Bookings', data: counts.slice(-14), backgroundColor: '#818cf8' }] } });
+    }
+
+    function renderBookingsTable() {
+        const tbody = document.getElementById('tableBody');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        let filtered = allBookings.filter(b => currentFilter === 'all' ? true : b.status === currentFilter);
+        if (searchTerm) {
+            filtered = filtered.filter(b => 
+                (b.surname || '').toLowerCase().includes(searchTerm) || 
+                (b.email || '').toLowerCase().includes(searchTerm) || 
+                (b.bookingId || '').toLowerCase().includes(searchTerm)
+            );
+        }
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" class="empty-row">📭 No bookings found</td></tr>';
+            return;
+        }
+        tbody.innerHTML = filtered.map(b => `
+            <tr>
+                <td><strong>${b.bookingId || '—'}</strong></td>
+                <td>${b.title || ''} ${b.surname || ''}</td>
+                <td>${b.email || ''}</td>
+                <td>${b.educationLevel === 'high school' ? '🏫 High School' : '🎓 University'}</td>
+                <td>${b.preferredDate || ''} ${b.preferredTime ? b.preferredTime.slice(0,5) : ''}</td>
+                <td>R${b.totalWeekly || 0}</td>
+                <td><span class="status-badge status-${b.status === 'pending_approval' ? 'pending' : b.status === 'approved' ? 'approved' : 'rejected'}">${b.status === 'pending_approval' ? 'Pending' : b.status === 'approved' ? 'Approved' : 'Rejected'}</span></td>
+                <td class="action-buttons">
+                    ${b.status === 'pending_approval' ? `
+                        <button class="btn-sm btn-approve" 
+                            data-id="${b.id}" 
+                            data-email="${b.email}" 
+                            data-name="${b.title} ${b.surname}" 
+                            data-surname="${b.surname}"
+                            data-date="${b.preferredDate}" 
+                            data-time="${b.preferredTime}" 
+                            data-hours="${b.hoursPerWeek}" 
+                            data-total="${b.totalWeekly}" 
+                            data-bookingid="${b.bookingId}"
+                            data-subject="${b.subject || b.physicsTopic || 'Maths/Physics'}">
+                            Approve
+                        </button>
+                        <button class="btn-sm btn-reject" 
+                            data-id="${b.id}" 
+                            data-email="${b.email}" 
+                            data-name="${b.title} ${b.surname}" 
+                            data-surname="${b.surname}"
+                            data-date="${b.preferredDate}" 
+                            data-time="${b.preferredTime}" 
+                            data-bookingid="${b.bookingId}"
+                            data-subject="${b.subject || b.physicsTopic || 'Maths/Physics'}">
+                            Reject
+                        </button>
+                    ` : ''}
+                    <button class="btn-sm btn-delete delete-to-trash" data-booking='${JSON.stringify(b)}'><i class="fas fa-trash-alt"></i> Delete</button>
+                </td>
+            </tr>
+        `).join('');
+
+        // ============================================================
+        // ✅ APPROVE BUTTON - SENDS EMAIL
+        // ============================================================
+        document.querySelectorAll('.btn-approve').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.dataset.id;
+                const email = btn.dataset.email;
+                const name = btn.dataset.name;
+                const surname = btn.dataset.surname;
+                const date = btn.dataset.date;
+                const time = btn.dataset.time;
+                const hours = btn.dataset.hours;
+                const total = btn.dataset.total;
+                const bookingId = btn.dataset.bookingid;
+                const subject = btn.dataset.subject;
+                
+                if (!confirm(`✅ Approve ${name}? An email will be sent.`)) return;
+                
+                btn.disabled = true;
+                btn.textContent = '...';
+                
+                try {
+                    // 1. Update Firebase
+                    await updateDoc(doc(db, 'registrations', id), { status: 'approved' });
+                    
+                    // 2. Send email notification
+                    const templateParams = {
+                        decision: '✅ APPROVED',
+                        approved: true,
+                        fullName: name,
+                        surname: surname,
+                        bookingId: bookingId,
+                        preferredDate: date,
+                        preferredTime: time,
+                        subject: subject,
+                        hoursPerWeek: hours,
+                        totalWeekly: total,
+                        to_email: email
+                    };
+                    
+                    const emailResult = await sendUnifiedEmail(templateParams);
+                    
+                    if (emailResult.success) {
+                        showToast(`✅ ${name} approved & notified via email.`);
+                    } else {
+                        showToast(`✅ ${name} approved but email failed. Check console.`, true);
+                    }
+                } catch (error) {
+                    console.error('Error approving:', error);
+                    showToast(`❌ Failed to approve ${name}: ${error.message}`, true);
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Approve';
+                    await fetchBookings();
+                }
+            });
+        });
+
+        // ============================================================
+        // ❌ REJECT BUTTON - NO EMAIL, Just updates status
+        // ============================================================
+        document.querySelectorAll('.btn-reject').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.dataset.id;
+                const name = btn.dataset.name;
+                
+                if (!confirm(`❌ Reject ${name}? No email will be sent.`)) return;
+                
+                btn.disabled = true;
+                btn.textContent = '...';
+                
+                try {
+                    // Only update Firebase - NO EMAIL
+                    await updateDoc(doc(db, 'registrations', id), { status: 'rejected' });
+                    showToast(`❌ ${name} rejected. No email sent.`);
+                } catch (error) {
+                    console.error('Error rejecting:', error);
+                    showToast(`❌ Failed to reject ${name}: ${error.message}`, true);
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Reject';
+                    await fetchBookings();
+                }
+            });
+        });
+
+        document.querySelectorAll('.delete-to-trash').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const bookingData = JSON.parse(btn.dataset.booking);
+                await moveToTrash(bookingData, btn);
+            });
+        });
+    }
+
+    function renderTrashTable() {
+        const tbody = document.getElementById('trashBody');
+        if (trashedBookings.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="empty-row">🗑️ Trash is empty</td></tr>';
+            return;
+        }
+        tbody.innerHTML = trashedBookings.map(t => `
+            <tr>
+                <td><strong>${t.bookingId || '—'}</strong></td>
+                <td>${t.title || ''} ${t.surname || ''}</td>
+                <td>${t.email || ''}</td>
+                <td>${t.deletedAt ? new Date(t.deletedAt).toLocaleString() : 'unknown'}</td>
+                <td>R${t.totalWeekly || 0}</td>
+                <td><span class="status-badge status-${t.status === 'pending_approval' ? 'pending' : t.status === 'approved' ? 'approved' : 'rejected'}">${t.status}</span></td>
+                <td class="action-buttons">
+                    <button class="btn-sm btn-restore restore-trash" data-trashel='${JSON.stringify(t)}'><i class="fas fa-trash-restore"></i> Restore</button>
+                    <button class="btn-sm btn-permanent permanent-delete" data-id="${t.id}"><i class="fas fa-skull-crossbones"></i> Permanent Delete</button>
+                </td>
+            </tr>
+        `).join('');
+
+        document.querySelectorAll('.restore-trash').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const trashObj = JSON.parse(btn.dataset.trashEl);
+                await restoreFromTrash(trashObj);
+            });
+        });
+        document.querySelectorAll('.permanent-delete').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.dataset.id;
+                const trashItem = trashedBookings.find(t => t.id === id);
+                if (trashItem) await permanentDelete(trashItem, btn);
+            });
+        });
+    }
+
+    function showBookingsView() {
+        currentView = 'bookings';
+        document.getElementById('mainView').style.display = 'block';
+        document.getElementById('trashView').style.display = 'none';
+        fetchBookings();
+    }
+    
+    function showTrashView() {
+        currentView = 'trash';
+        document.getElementById('mainView').style.display = 'none';
+        document.getElementById('trashView').style.display = 'block';
+        fetchTrash();
+    }
+
+    function initUI() {
+        document.getElementById('refreshDashboardBtn').addEventListener('click', () => fetchBookings());
+        document.getElementById('showTrashBtn').addEventListener('click', showTrashView);
+        document.getElementById('backToBookingsBtn').addEventListener('click', showBookingsView);
+        document.getElementById('emptyTrashBtn').addEventListener('click', emptyTrash);
+        document.getElementById('setBackgroundBtn').addEventListener('click', () => {
+            const url = prompt("Enter image URL (direct link):", localStorage.getItem('adminBgImage') || DEFAULT_BG_URL);
+            if (url && url.trim()) setBackgroundImage(url.trim());
+        });
+        document.getElementById('resetBackgroundBtn').addEventListener('click', resetBackgroundImage);
+        
+        const testBtn = document.createElement('button');
+        testBtn.className = 'bg-btn';
+        testBtn.innerHTML = '<i class="fas fa-envelope"></i> Test Email';
+        testBtn.style.marginLeft = '8px';
+        testBtn.addEventListener('click', testEmailConnection);
+        document.querySelector('.action-buttons-header').appendChild(testBtn);
+        
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentFilter = chip.dataset.filter;
+                renderBookingsTable();
+            });
+        });
+        document.getElementById('searchInput').addEventListener('input', () => renderBookingsTable());
+        loadSavedBackground();
+    }
+
+    initUI();
+    fetchBookings();
+    setInterval(() => { if (currentView === 'bookings') fetchBookings(); else fetchTrash(); }, 45000);
+</script>
+</body>
+</html>
