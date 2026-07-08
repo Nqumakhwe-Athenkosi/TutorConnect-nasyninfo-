@@ -49,12 +49,6 @@ The system solves a real problem: manual booking coordination is time‑consumin
 4. **Admin approves or rejects** — one click updates the status and sends an email to the student
 5. **Booking history maintained** — soft‑delete moves bookings to a separate `deletedBookings` collection for safe keeping
 
-## 📊 Data Flow
-Student → Booking Form → Firebase (registrations) → Email (tutor notification)
-↓
-Admin Dashboard ← Firebase (read/write) ← Approve/Reject
-↓
-Email (student notification)
 
 
 ## 💡 Project Highlights
