@@ -66,7 +66,11 @@ The system solves a real problem: manual booking coordination is time‑consumin
 
 ## 📸 Screenshots
 
-*(Add your own screenshots here)*
+<img width="893" height="985" alt="image" src="https://github.com/user-attachments/assets/635147e0-b205-4b01-85b5-47f758ed70ed" />
+<img width="873" height="412" alt="image" src="https://github.com/user-attachments/assets/73c1be0a-2d94-470a-9fca-16217003c6e9" />
+<img width="1832" height="817" alt="image" src="https://github.com/user-attachments/assets/075a2fc5-4ac6-469a-9083-d6881553951b" />
+
+
 
 ## 🧠 What I Learned
 
