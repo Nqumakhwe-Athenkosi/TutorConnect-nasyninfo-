@@ -1,94 +1,175 @@
 # TutorConnect SA
 
-![HTML5](https://img.shields.io/badge/HTML5-Structure-orange.svg)
-![CSS3](https://img.shields.io/badge/CSS3-Styling-blue.svg)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow.svg)
-![Firebase](https://img.shields.io/badge/Firebase-Firestore-FFCA28.svg)
-![Chart.js](https://img.shields.io/badge/Chart.js-Visualisation-FF6384.svg)
-![EmailJS](https://img.shields.io/badge/EmailJS-Notifications-FF6B6B.svg)
-![Netlify](https://img.shields.io/badge/Netlify-Deployed-brightgreen.svg)
-![Status](https://img.shields.io/badge/Status-Live-brightgreen.svg)
+![HTML5](https://img.shields.io/badge/HTML5-Structure-E34F26?logo=html5\&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?logo=css3\&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript\&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-Authentication%20%26%20Firestore-FFCA28?logo=firebase\&logoColor=black)
+![Chart.js](https://img.shields.io/badge/Chart.js-Data%20Visualisation-FF6384?logo=chartdotjs\&logoColor=white)
+![EmailJS](https://img.shields.io/badge/EmailJS-Notifications-FF6B6B)
+![Netlify](https://img.shields.io/badge/Netlify-Deployed-00C7B7?logo=netlify\&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Live-brightgreen)
 
-## 📖 Overview
+## Overview
 
-TutorConnect SA is a full‑stack tutoring scheduling platform I built to connect students with math and physics tutors. The project automates the entire booking workflow — from student requests to admin approval and email notifications.
+TutorConnect SA is a full-stack tutoring booking and administration platform I built to manage Mathematics and Physics tutoring sessions. It supports the complete booking workflow—from a student submitting a request to administrative review, scheduling, status updates and email notifications.
 
-The system solves a real problem: manual booking coordination is time‑consuming and error‑prone. TutorConnect streamlines it with a self‑service student portal and a powerful admin dashboard.
+The project solves a practical problem in my own tutoring service: coordinating bookings manually is time-consuming and can lead to scheduling conflicts. TutorConnect SA gives students a self-service booking form while providing a protected admin dashboard for managing bookings, availability and communication.
 
-## 🔍 What I Built
+## The Problem
 
-### Student Booking Form
-- **Intuitive interface** — students select High School or University level, choose their subject, and pick a weekend slot
-- **Smart validation** — date picker restricts bookings to Saturdays and Sundays only
-- **Dynamic pricing** — automatic calculation based on education level and hours per week
-- **Booking confirmation** — after submission, students receive a unique booking ID and confirmation email sent to the tutor
+Managing tutoring bookings through calls and messages makes it difficult to:
 
-### Admin Dashboard
-- **Real‑time overview** — stats cards show total bookings, pending, approved, and revenue
-- **Interactive charts** — status breakdown (doughnut chart) and weekly booking trends (bar chart)
-- **Booking management** — filter by status, search by name/email/ID
-- **Approve / Reject** — one‑click status updates with automated email notifications to students
-- **Trash & Restore** — soft delete with restore functionality, plus permanent deletion
-- **Custom background** — set/reset neural background image, persists via localStorage
-- **Auto‑refresh** — dashboard updates every 45 seconds
+* Keep booking information organised
+* Prevent overlapping sessions
+* Track pending and approved requests
+* Communicate booking decisions consistently
+* Monitor scheduled tutoring hours and expected revenue
+* Recover booking records deleted accidentally
 
-## 🛠️ Technologies Used
+TutorConnect SA brings these tasks into one web-based system.
 
-- **Frontend:** HTML5, CSS3, JavaScript (ES6)
-- **Backend / Database:** Firebase Firestore (real‑time NoSQL database)
-- **Charts:** Chart.js for data visualisation
-- **Email Automation:** EmailJS for notification templates
-- **Hosting:** Netlify
-- **Icons:** Font Awesome
+## Main Features
 
-## 🔄 How It Works
+### Student Booking
 
-1. **Student submits a booking** — form data is saved to Firebase Firestore (`registrations` collection)
-2. **Tutor receives email notification** — EmailJS sends a booking request alert to the tutor
-3. **Admin reviews bookings** — dashboard displays all pending requests with full details
-4. **Admin approves or rejects** — one click updates the status and sends an email to the student
-5. **Booking history maintained** — soft‑delete moves bookings to a separate `deletedBookings` collection for safe keeping
+* Separate booking options for high-school and university students
+* Subject and topic selection
+* Weekend date and time selection
+* Two-, three- and four-hour session options
+* Automatic price calculation based on the selected education level and duration
+* Continuous time-slot blocking for multi-hour sessions
+* Validation to reduce incomplete or invalid submissions
+* Unique booking reference for every submitted request
+* Responsive layout for desktop and mobile devices
 
+### Protected Admin Dashboard
 
+* Firebase Authentication for authorised administrator access
+* Summary cards for total, pending, approved and rejected bookings
+* Booking search and status filters
+* Detailed booking information
+* Approval and rejection controls
+* Email notifications following booking decisions
+* Revenue and booking activity monitoring
+* Interactive charts for status and booking trends
+* Automatic dashboard refresh
+* Soft-delete functionality
+* Trash, restore and permanent-delete controls
 
-## 💡 Project Highlights
+## Technology Stack
 
-- **Clean, responsive UI** — works on desktop, tablet, and mobile
-- **Real‑time updates** — dashboard reflects changes instantly
-- **Email automation** — full email lifecycle (booking request, approval, rejection)
-- **Data persistence** — bookings stored in Firebase with timestamps
-- **Trash system** — no accidental permanent data loss
+| Area               | Technology              |
+| ------------------ | ----------------------- |
+| Structure          | HTML5                   |
+| Styling            | CSS3                    |
+| Application logic  | JavaScript ES6          |
+| Authentication     | Firebase Authentication |
+| Database           | Firebase Firestore      |
+| Notifications      | EmailJS                 |
+| Data visualisation | Chart.js                |
+| Icons              | Font Awesome            |
+| Hosting            | Netlify                 |
+| Version control    | Git and GitHub          |
 
-## 🌐 Live Demo
+## How the System Works
 
-- **Student Booking:** [nasyninfo.netlify.app](https://nasyninfo.netlify.app/)
-- **Admin Dashboard:** [nasyninfo.netlify.app/admin_dashboard.html](https://nasyninfo.netlify.app/admin_dashboard.html)
+1. A student selects their education level, subject, topics, date, starting time and session duration.
+2. The system validates the information and calculates the tutoring price.
+3. The booking request is saved in Firebase Firestore.
+4. The administrator reviews the request through the protected dashboard.
+5. The request is approved or rejected.
+6. The student receives an email notification about the booking decision.
+7. Approved time slots are managed to reduce overlapping bookings.
+8. Deleted records can be restored from the trash when required.
 
-## 📸 Screenshots
+## Project Highlights
 
-<img width="893" height="985" alt="image" src="https://github.com/user-attachments/assets/635147e0-b205-4b01-85b5-47f758ed70ed" />
-<img width="873" height="412" alt="image" src="https://github.com/user-attachments/assets/73c1be0a-2d94-470a-9fca-16217003c6e9" />
-<img width="1832" height="817" alt="image" src="https://github.com/user-attachments/assets/075a2fc5-4ac6-469a-9083-d6881553951b" />
+* Built to support a real tutoring workflow
+* Uses cloud-based authentication and data storage
+* Combines student-facing and administrator-facing interfaces
+* Prevents unauthorised access to administrative functions
+* Supports booking decisions and automated communication
+* Provides dashboard statistics and visual summaries
+* Preserves deleted records through a soft-delete system
+* Works across desktop, tablet and mobile screen sizes
 
+## Live Application
 
+* [Open the TutorConnect SA booking website](https://nasyninfo.netlify.app/)
+* [Open the protected admin login](https://nasyninfo.netlify.app/admin_dashboard.html)
 
-## 🧠 What I Learned
+> The administration area is restricted to authorised users. Login credentials are not provided publicly. Recruiters and reviewers can view its functionality in the screenshots below.
 
-- Building a full‑stack application with Firebase Firestore
-- Integrating third‑party APIs (EmailJS, Chart.js)
-- Managing state and real‑time updates in vanilla JavaScript
-- Designing a responsive, user‑friendly interface
-- Implementing soft‑delete and restore functionality
-- Handling environment variables and API keys securely
+## Screenshots
 
-## 📬 Contact
+### Student booking interface
 
-**Nqumakhwe Athenkosi**
-- [Portfolio](https://nqumakhwe-athenkosi.netlify.app)
-- [LinkedIn](https://linkedin.com/in/athenkosi-nqumakhwe-265297373)
-- [GitHub](https://github.com/Nqumakhwe-Athenkosi)
-- [Email](mailto:nqumakhweathenkosi@gmail.com)
+<img width="893" height="985" alt="TutorConnect SA student booking interface" src="https://github.com/user-attachments/assets/635147e0-b205-4b01-85b5-47f758ed70ed">
+
+### Booking form
+
+<img width="873" height="412" alt="TutorConnect SA booking form" src="https://github.com/user-attachments/assets/73c1be0a-2d94-470a-9fca-16217003c6e9">
+
+### Administration dashboard
+
+<img width="1832" height="817" alt="TutorConnect SA administration dashboard" src="https://github.com/user-attachments/assets/075a2fc5-4ac6-469a-9083-d6881553951b">
+
+## Running the Project Locally
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Nqumakhwe-Athenkosi/TutorConnect-nasyninfo-.git
+   ```
+
+2. Enter the project folder:
+
+   ```bash
+   cd TutorConnect-nasyninfo-
+   ```
+
+3. Configure a Firebase web application and enable the required Firebase services.
+
+4. Add the appropriate Firebase configuration to `firebase-config.js`.
+
+5. Configure EmailJS if email notifications are required.
+
+6. Open `index.html` through a local development server.
+
+> Firebase Authentication, Firestore security rules and authorised admin accounts must be configured before using the administration features.
+
+## What I Learned
+
+Through this project, I strengthened my ability to:
+
+* Translate a real service problem into a working web application
+* Design responsive student and administrator interfaces
+* Work with Firebase Authentication and Firestore
+* Create, retrieve, update and delete cloud-hosted records
+* Prevent booking conflicts through date and time calculations
+* Integrate EmailJS and Chart.js into a JavaScript application
+* Implement search, filtering, status management and soft deletion
+* Apply access control to protected administrative functionality
+* Use Git and GitHub to manage and publish project changes
+
+## Future Improvements
+
+* Add separate accounts and roles for assistant tutors
+* Allow students to view the status of their bookings
+* Add secure online payment options
+* Add calendar integration and reminder notifications
+* Improve reporting and export functionality
+* Add automated testing
+
+## Author
+
+**Athenkosi Nqumakhwe**
+
+* [Portfolio](https://nqumakhwe-athenkosi.netlify.app)
+* [LinkedIn](https://linkedin.com/in/athenkosi-nqumakhwe-265297373)
+* [GitHub](https://github.com/Nqumakhwe-Athenkosi)
+* [Email](mailto:nqumakhweathenkosi@gmail.com)
 
 ---
 
-*Built with ❤️ as part of my portfolio.*
+Built as a practical portfolio project for managing my Mathematics and Physics tutoring service.
