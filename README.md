@@ -119,7 +119,7 @@ TutorConnect SA brings these tasks into one web-based system.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Nqumakhwe-Athenkosi/TutorConnect-nasyninfo-.git
+   git clone https://github.com/Nqumakhwe-Athenkosi/TutorConnect-SA.git
    ```
 
 2. Enter the project folder:
