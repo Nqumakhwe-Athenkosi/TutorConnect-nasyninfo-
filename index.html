@@ -3,212 +3,779 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>✨ TutorConnect SA | Tutoring Booking</title>
+
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
 </head>
+
 <body>
-    <div class="container">
-        <div class="cute-header">
-            <div class="cute-avatar">
-                <i class="fas fa-chalkboard-user"></i>
-            </div>
-            <h1>🌸 Book Your Tutoring Session</h1>
-            <p class="cute-subtitle">✨ Maths & Physics • Weekend Sessions ✨</p>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="cute-header">
+
+        <div class="cute-avatar">
+            <i class="fas fa-chalkboard-user"></i>
         </div>
 
-        <div class="notice cute-notice">
-            <i class="fas fa-clock"></i> <strong>
-                Your booking will be confirmed within 24 hours. If not please consider your application rejected, you can always appply for next weekend
-            </strong>
-         </div>
+        <h1>🌸 Book Your Tutoring Session</h1>
 
-        <form id="tutoringForm">
-            <!-- About You Section -->
-            <div class="form-section">
-                <div class="section-title">
-                    <i class="fas fa-user-astronaut"></i>
-                    <span>About You</span>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-envelope"></i> Email Address</label>
-                    <input type="email" id="email" placeholder="your@email.com" required>
-                </div>
+        <p class="cute-subtitle">
+            ✨ Maths & Physics • Weekend Sessions ✨
+        </p>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label><i class="fas fa-crown"></i> Title</label>
-                        <select id="title" required>
-                            <option value="">Select</option>
-                            <option value="Mr">Mr</option>
-                            <option value="Mrs">Mrs</option>
-                            <option value="Ms">Ms</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-pen-fancy"></i> Last Name</label>
-                        <input type="text" id="surname" placeholder="e.g., Dunywa" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label><i class="fas fa-graduation-cap"></i> Level of study?</label>
-                    <div class="cute-toggle">
-                        <button type="button" class="cute-btn-toggle" id="highSchoolBtn">
-                            <i class="fas fa-school"></i> 🏫 High School
-                        </button>
-                        <button type="button" class="cute-btn-toggle" id="universityBtn">
-                            <i class="fas fa-university"></i> 🎓 University
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- High School Section -->
-            <div id="highSchoolForm" class="form-section hidden">
-                <div class="section-title">
-                    <i class="fas fa-backpack"></i>
-                    <span>High School Details</span>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label><i class="fas fa-chart-line"></i> Grade</label>
-                        <select id="grade">
-                            <option value="">Select Grade</option>
-                            <option value="grade12">Grade 12</option>
-                            <option value="grade11">Grade 11</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-flask"></i> Subject</label>
-                        <select id="hsSubject">
-                            <option value="">Select Subject</option>
-                            <option value="Maths">Mathematics</option>
-                            <option value="Physics">Physical Sciences</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="mathPaperGroup" class="form-group hidden">
-                    <label><i class="fas fa-file-alt"></i> Maths Paper</label>
-                    <div class="radio-group">
-                        <label><input type="radio" name="paper" value="Paper 1"> Paper 1</label>
-                        <label><input type="radio" name="paper" value="Paper 2"> Paper 2</label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label><i class="fas fa-lightbulb"></i> Topics you need help with</label>
-                    <textarea id="hsTopics" rows="2" placeholder="List topics here..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label><i class="fas fa-hourglass-half"></i> Hours per week</label>
-                    <div class="cute-hours" id="hsHoursContainer">
-                        <button type="button" class="hour-opt" data-hours="2">2 hours</button>
-                        <button type="button" class="hour-opt" data-hours="3">3 hours</button>
-                        <button type="button" class="hour-opt" data-hours="4">4 hours</button>
-                    </div>
-                    <input type="hidden" id="hsHours" value="2">
-                </div>
-
-                <div class="cute-price-card">
-                    <i class="fas fa-tag"></i>
-                    <div>
-                        <strong>💰 R50 per session</strong> (1.5 hours)
-                        <span>✨ Weekends only</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- University Section -->
-            <div id="universityForm" class="form-section hidden">
-                <div class="section-title">
-                    <i class="fas fa-microscope"></i>
-                    <span>University Details</span>
-                </div>
-                
-                <div class="form-group">
-                    <label><i class="fas fa-calendar-alt"></i> Year of Study</label>
-                    <select id="uniYear">
-                        <option value="">Select Year</option>
-                        <option value="1st Year Foundation">1st Year - Foundation</option>
-                        <option value="1st Year Main">1st Year - Main Stream</option>
-                        <option value="2nd Year">2nd Year</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label><i class="fas fa-atom"></i> Physics Topics</label>
-                    <textarea id="uniTopics" rows="2" placeholder="List physics topics..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label><i class="fas fa-hourglass-half"></i> Hours per week</label>
-                    <div class="cute-hours" id="uniHoursContainer">
-                        <button type="button" class="hour-opt" data-hours="2">2 hours</button>
-                        <button type="button" class="hour-opt" data-hours="3">3 hours</button>
-                        <button type="button" class="hour-opt" data-hours="4">4 hours</button>
-                    </div>
-                    <input type="hidden" id="uniHours" value="2">
-                </div>
-
-                <div class="cute-price-card">
-                    <i class="fas fa-tag"></i>
-                    <div>
-                        <strong>💰 R75 per session</strong> (1.5 hours)
-                        <span>✨ Weekend only</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Schedule Section -->
-            <div class="form-section">
-                <div class="section-title">
-                    <i class="fas fa-calendar-week"></i>
-                    <span>Pick Your Weekend Slot</span>
-                </div>
-                
-                <div class="form-row">
-                    <div class="form-group">
-                        <label><i class="fas fa-calendar-day"></i> Preferred Date</label>
-                        <input type="date" id="sessionDate" required>
-                        <small>📅 Saturdays & Sundays only</small>
-                    </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-clock"></i> Preferred Time</label>
-                        <input type="time" id="sessionTime" required>
-                    </div>
-                </div>
-                <div id="slotStatus" class="status-message"></div>
-            </div>
-
-            <button type="submit" class="cute-submit-btn">
-                <i class="fas fa-paper-plane"></i> Send Booking Request
-            </button>
-        </form>
-
-        <!-- Success Modal -->
-        <div id="successModal" class="cute-modal hidden">
-            <div class="cute-modal-content">
-                <div class="cute-check">
-                    <i class="fas fa-check-circle"></i>
-                </div>
-                <h2>🎉 Booking Received!</h2>
-                <p>Your request has been sent to the tutor.</p>
-                <div class="cute-ref">
-                    Booking ID: <strong id="bookingIdDisplay"></strong>
-                </div>
-                <p>You'll receive an email within 24 hours.</p>
-                <button id="closeModalBtn" class="cute-done-btn">Done</button>
-            </div>
-        </div>
     </div>
 
-    <script type="module" src="firebase-config.js"></script>
-    <script type="module" src="script.js"></script>
+
+    <!-- NOTICE -->
+    <div class="notice cute-notice">
+
+        <i class="fas fa-clock"></i>
+
+        <strong>
+            Your booking will be confirmed within 24 hours.
+            If not, please consider your application rejected.
+            You can always apply for the next weekend.
+        </strong>
+
+    </div>
+
+
+    <form id="tutoringForm">
+
+        <!-- ============================= -->
+        <!-- ABOUT YOU -->
+        <!-- ============================= -->
+
+        <div class="form-section">
+
+            <div class="section-title">
+
+                <i class="fas fa-user-astronaut"></i>
+
+                <span>About You</span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="your@email.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="title">
+                        <i class="fas fa-crown"></i>
+                        Title
+                    </label>
+
+                    <select id="title" required>
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="Mr">
+                            Mr
+                        </option>
+
+                        <option value="Mrs">
+                            Mrs
+                        </option>
+
+                        <option value="Ms">
+                            Ms
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="surname">
+                        <i class="fas fa-pen-fancy"></i>
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="surname"
+                        placeholder="e.g., Dunywa"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- LEVEL SELECTION -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class="fas fa-graduation-cap"></i>
+                    Level of study?
+                </label>
+
+
+                <div class="cute-toggle">
+
+                    <button
+                        type="button"
+                        class="cute-btn-toggle"
+                        id="highSchoolBtn"
+                    >
+
+                        <i class="fas fa-school"></i>
+
+                        🏫 High School
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="cute-btn-toggle"
+                        id="universityBtn"
+                    >
+
+                        <i class="fas fa-university"></i>
+
+                        🎓 University
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- HIGH SCHOOL -->
+        <!-- ============================= -->
+
+        <div
+            id="highSchoolForm"
+            class="form-section hidden"
+        >
+
+            <div class="section-title">
+
+                <i class="fas fa-backpack"></i>
+
+                <span>
+                    High School Details
+                </span>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="grade">
+
+                        <i class="fas fa-chart-line"></i>
+
+                        Grade
+
+                    </label>
+
+
+                    <select id="grade">
+
+                        <option value="">
+                            Select Grade
+                        </option>
+
+                        <option value="grade12">
+                            Grade 12
+                        </option>
+
+                        <option value="grade11">
+                            Grade 11
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="hsSubject">
+
+                        <i class="fas fa-flask"></i>
+
+                        Subject
+
+                    </label>
+
+
+                    <select id="hsSubject">
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        <option value="Maths">
+                            Mathematics
+                        </option>
+
+                        <option value="Physics">
+                            Physical Sciences
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- MATHS PAPER -->
+
+            <div
+                id="mathPaperGroup"
+                class="form-group hidden"
+            >
+
+                <label>
+
+                    <i class="fas fa-file-alt"></i>
+
+                    Maths Paper
+
+                </label>
+
+
+                <div class="radio-group">
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="paper"
+                            value="Paper 1"
+                        >
+
+                        Paper 1
+
+                    </label>
+
+
+                    <label>
+
+                        <input
+                            type="radio"
+                            name="paper"
+                            value="Paper 2"
+                        >
+
+                        Paper 2
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOPICS -->
+
+            <div class="form-group">
+
+                <label for="hsTopics">
+
+                    <i class="fas fa-lightbulb"></i>
+
+                    Topics you need help with
+
+                </label>
+
+
+                <textarea
+                    id="hsTopics"
+                    rows="2"
+                    placeholder="List topics here..."
+                ></textarea>
+
+            </div>
+
+
+            <!-- HOURS -->
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-hourglass-half"></i>
+
+                    Hours per week
+
+                </label>
+
+
+                <div
+                    class="cute-hours"
+                    id="hsHoursContainer"
+                >
+
+                    <button
+                        type="button"
+                        class="hour-opt active"
+                        data-hours="2"
+                    >
+                        2 hours
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="hour-opt"
+                        data-hours="3"
+                    >
+                        3 hours
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="hour-opt"
+                        data-hours="4"
+                    >
+                        4 hours
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    id="hsHours"
+                    value="2"
+                >
+
+            </div>
+
+
+            <!-- PRICE - UNCHANGED -->
+
+            <div class="cute-price-card">
+
+                <i class="fas fa-tag"></i>
+
+                <div>
+
+                    <strong>
+                        💰 R50 per session
+                    </strong>
+
+                    (1.5 hours)
+
+                    <span>
+                        ✨ Weekends only
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- UNIVERSITY -->
+        <!-- ============================= -->
+
+        <div
+            id="universityForm"
+            class="form-section hidden"
+        >
+
+            <div class="section-title">
+
+                <i class="fas fa-microscope"></i>
+
+                <span>
+                    University Details
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="uniYear">
+
+                    <i class="fas fa-calendar-alt"></i>
+
+                    Year of Study
+
+                </label>
+
+
+                <select id="uniYear">
+
+                    <option value="">
+                        Select Year
+                    </option>
+
+                    <option value="1st Year Foundation">
+                        1st Year - Foundation
+                    </option>
+
+                    <option value="1st Year Main">
+                        1st Year - Main Stream
+                    </option>
+
+                    <option value="2nd Year">
+                        2nd Year
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="uniTopics">
+
+                    <i class="fas fa-atom"></i>
+
+                    Physics Topics
+
+                </label>
+
+
+                <textarea
+                    id="uniTopics"
+                    rows="2"
+                    placeholder="List physics topics..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+
+                    <i class="fas fa-hourglass-half"></i>
+
+                    Hours per week
+
+                </label>
+
+
+                <div
+                    class="cute-hours"
+                    id="uniHoursContainer"
+                >
+
+                    <button
+                        type="button"
+                        class="hour-opt active"
+                        data-hours="2"
+                    >
+                        2 hours
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="hour-opt"
+                        data-hours="3"
+                    >
+                        3 hours
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="hour-opt"
+                        data-hours="4"
+                    >
+                        4 hours
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    id="uniHours"
+                    value="2"
+                >
+
+            </div>
+
+
+            <!-- PRICE - UNCHANGED -->
+
+            <div class="cute-price-card">
+
+                <i class="fas fa-tag"></i>
+
+                <div>
+
+                    <strong>
+                        💰 R75 per session
+                    </strong>
+
+                    (1.5 hours)
+
+                    <span>
+                        ✨ Weekend only
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
+        <!-- SCHEDULE -->
+        <!-- ============================= -->
+
+        <div class="form-section">
+
+            <div class="section-title">
+
+                <i class="fas fa-calendar-week"></i>
+
+                <span>
+                    Pick Your Weekend Slot
+                </span>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="sessionDate">
+
+                        <i class="fas fa-calendar-day"></i>
+
+                        Preferred Date
+
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="sessionDate"
+                        required
+                    >
+
+
+                    <small>
+                        📅 Saturdays & Sundays only
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="sessionTime">
+
+                        <i class="fas fa-clock"></i>
+
+                        Preferred Time
+
+                    </label>
+
+
+                    <input
+                        type="time"
+                        id="sessionTime"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="slotStatus"
+                class="status-message"
+            ></div>
+
+
+            <!-- CONTACT SESSION NOTICE -->
+
+            <div class="contact-session">
+
+                <div class="contact-session-icon">
+
+                    <i class="fas fa-handshake"></i>
+
+                </div>
+
+
+                <div class="contact-session-content">
+
+                    <strong>
+                        Prefer an in-person/contact session?
+                    </strong>
+
+                    <p>
+                        If you do not want an online tutoring session
+                        and would prefer an in-person/contact session,
+                        please contact me directly before submitting
+                        your booking.
+                    </p>
+
+
+                    <div class="contact-details">
+
+                        <a href="mailto:nqumakhweathenkosi@gmail.com">
+
+                            <i class="fas fa-envelope"></i>
+
+                            nqumakhweathenkosi@gmail.com
+
+                        </a>
+
+
+                        <a href="tel:0638839002">
+
+                            <i class="fas fa-phone"></i>
+
+                            063 883 9002
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <button
+            type="submit"
+            class="cute-submit-btn"
+        >
+
+            <i class="fas fa-paper-plane"></i>
+
+            Send Booking Request
+
+        </button>
+
+    </form>
+
+
+    <!-- ============================= -->
+    <!-- SUCCESS MODAL -->
+    <!-- ============================= -->
+
+    <div
+        id="successModal"
+        class="cute-modal hidden"
+    >
+
+        <div class="cute-modal-content">
+
+            <div class="cute-check">
+
+                <i class="fas fa-check-circle"></i>
+
+            </div>
+
+
+            <h2>
+                🎉 Booking Received!
+            </h2>
+
+
+            <p>
+                Your request has been sent to the tutor.
+            </p>
+
+
+            <div class="cute-ref">
+
+                Booking ID:
+
+                <strong id="bookingIdDisplay"></strong>
+
+            </div>
+
+
+            <p>
+                You'll receive an email within 24 hours.
+            </p>
+
+
+            <button
+                id="closeModalBtn"
+                class="cute-done-btn"
+            >
+                Done
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    type="module"
+    src="firebase-config.js"
+></script>
+
+<script
+    type="module"
+    src="script.js"
+></script>
+
 </body>
 </html>
